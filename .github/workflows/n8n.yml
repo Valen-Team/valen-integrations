@@ -1,12 +1,16 @@
 name: n8n package
 on:
   push:
+    branches: [main]
     paths: ['n8n/**', '.github/workflows/n8n.yml']
   pull_request:
     paths: ['n8n/**', '.github/workflows/n8n.yml']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   test-and-pack:
     runs-on: ubuntu-latest
