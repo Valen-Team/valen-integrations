@@ -61,7 +61,7 @@ Use a separate environment with the built wheel and LangGraph installed. From th
 root run the following with that environment's Python:
 
 ```sh
-VALEN_ACCEPTANCE_WHEEL=/absolute/path/langchain_valen-0.1.0-py3-none-any.whl /path/to/clean-env/bin/python -m acceptance.langchain_live
+VALEN_ACCEPTANCE_WHEEL=/absolute/path/langchain_valen-0.2.0-py3-none-any.whl /path/to/clean-env/bin/python -m acceptance.langchain_live
 ```
 
 The script compares installed Python files to the wheel, sends a synthetic image and tickets

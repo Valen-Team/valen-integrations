@@ -10,9 +10,7 @@ python -m build langchain --outdir artifacts/langchain
 python -m twine check artifacts/langchain/*
 ```
 
-Install the wheel outside the checkout and run the included example against your configured endpoint. Publish the reviewed wheel and source archive to PyPI. A new project requires an account-scoped upload token for its first release or a pending Trusted Publisher; use a project-scoped token thereafter and keep credentials outside the repository.
-
-For automated releases, configure the PyPI Trusted Publisher for `Valen-Team/valen-integrations`, workflow `release.yml`, and push a matching `langchain-v<version>` tag after the source commit is approved. See [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/).
+Install the wheel outside the checkout and run the included example against your configured endpoint. Releases publish through GitHub Actions (`.github/workflows/release.yml`) in the `valen` environment (`PYPI_API_TOKEN`): after the source commit is approved on `main`, push a matching `langchain-v<version>` tag. Keep registry credentials in the protected GitHub environment and outside the repository.
 
 After publishing, install the exact version from the public PyPI index in a clean environment, import the public classes, and run a sample judgment. Keep the question set and threshold configuration with the application.
 
